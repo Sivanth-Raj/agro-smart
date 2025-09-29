@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home - Fertilizer Recommendation</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  
+  <nav class="navbar">
+    <div class="logo">AgroSmart</div>
+    <ul class="nav-links">
+      <li><a href="{{ url_for('home') }}" class="active">Home</a></li>
+      <li><a href="{{ url_for('recommend') }}">Fertlizer Recommendation</a></li>
+      <li><a href="{{ url_for('history') }}">History</a></li>
+      
+      <li><a href="{{ url_for('logout') }}">Logout</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <div class="form-section">
+      <div class="form-header">
+        <h2>Welcome, {{ session.username }}!</h2>
+        <p>Use the navigation above to get fertilizer recommendations, view your past history.</p>
+      </div>
+      <div class="home-actions" style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
+        <a href="{{ url_for('recommend') }}" class="submit-btn" style="flex:1; min-width: 150px; text-align: center;">Get Fertilizer Recommendation</a>
+        <a href="{{ url_for('history') }}" class="submit-btn" style="flex:1; min-width: 150px; text-align: center;">View Recommendation History</a>
+       
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+
+
+
+

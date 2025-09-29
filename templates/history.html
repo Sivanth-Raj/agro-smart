@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Recommendation History</title>
+  <style>
+    :root {
+      --primary: #2e8b57;
+      --primary-dark: #246f48;
+      --primary-light: #e8f5e9;
+      --text: #333;
+      --border: #e0e0e0;
+      --bg: #f5fff5;
+      --card-bg: #fff;
+      --shadow: 0 4px 8px rgba(46,139,87,0.08);
+    }
+    body {
+      background: var(--bg);
+      margin: 0;
+      font-family: 'Segoe UI', 'Poppins', sans-serif;
+      color: var(--text);
+    }
+    .navbar {
+      background: var(--primary);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      box-shadow: var(--shadow);
+    }
+    .navbar .logo {
+      font-weight: 700;
+      font-size: 1.4rem;
+      letter-spacing: 0.03em;
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.4rem;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.4rem 1rem;
+      border-radius: 4px;
+      transition: background-color 0.2s;
+    }
+    .nav-links li a.active,
+    .nav-links li a:hover {
+      background: rgba(255,255,255,0.20);
+    }
+    .container {
+      max-width: 950px;
+      margin: 2.5rem auto;
+      background: var(--card-bg);
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+    h2 {
+      color: var(--primary);
+      margin-bottom: .7rem;
+      text-align: center;
+      font-size: 1.7rem;
+      font-weight: 700;
+    }
+    p.page-desc {
+      text-align: center;
+      color: #555;
+      margin-bottom: 2rem;
+      margin-top: 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.5rem;
+      font-size: 1rem;
+      background: #fcfffb;
+    }
+    th, td {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    th {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+    tbody tr:nth-child(even) {
+      background: #f7fff8;
+    }
+    tbody tr:hover {
+      background: #e8f5e9;
+      transition: background 0.15s;
+    }
+    .no-history {
+      text-align: center;
+      padding: 2.2rem 1rem 1rem 1rem;
+      color: #888;
+      font-size: 1.12rem;
+      font-style: italic;
+    }
+    @media (max-width: 900px) {
+      .container { padding: 1rem;}
+      table { font-size: .93rem;}
+    }
+    @media (max-width: 700px) {
+      .container { padding: .3rem;}
+      .navbar { flex-direction: column; align-items: stretch; gap: .3rem;}
+      .nav-links { flex-direction: column; gap: .3rem;}
+      table, th, td { font-size: .9rem;}
+    }
+    @media (max-width: 480px) {
+      .container { padding: .1rem;}
+      table, th, td { font-size: .88rem;}
+      th, td { padding: 7px 6px;}
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">AgroSmart</div>
+    <ul class="nav-links">
+      <li><a href="{{ url_for('home') }}">Home</a></li>
+      <li><a href="{{ url_for('recommend') }}">Fertilizer Recommendation</a></li>
+      <li><a href="{{ url_for('history') }}" class="active">History</a></li>
+      <li><a href="{{ url_for('logout') }}">Logout</a></li>
+    </ul>
+  </nav>
+  <div class="container">
+    <h2>Your Fertilizer Recommendation History</h2>
+    <p class="page-desc">All past recommendations you've received are shown below.</p>
+    {% if records and records|length > 0 %}
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>Date & Time</th>
+            <th>Temperature</th>
+            <th>Humidity</th>
+            <th>Moisture</th>
+            <th>Nitrogen</th>
+            <th>Phosphorus</th>
+            <th>Potassium</th>
+            <th>Soil Type</th>
+            <th>Crop Type</th>
+            <th>Fertilizer</th>
+            <th>Confidence (%)</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for rec in records %}
+          <tr>
+            <td>{{ rec.timestamp.strftime('%Y-%m-%d %H:%M:%S') if rec.timestamp else '' }}</td>
+            <td>{{ rec.temperature }}</td>
+            <td>{{ rec.humidity }}</td>
+            <td>{{ rec.moisture }}</td>
+            <td>{{ rec.nitrogen }}</td>
+            <td>{{ rec.phosphorus }}</td>
+            <td>{{ rec.potassium }}</td>
+            <td>{{ rec.soil_type }}</td>
+            <td>{{ rec.crop_type }}</td>
+            <td style="font-weight: bold; color: #2e8b57;">{{ rec.recommendation }}</td>
+            <td>{{ rec.confidence|round(2) }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+      <div class="no-history">No history records yet. Try a recommendation!</div>
+    {% endif %}
+  </div>
+</body>
+</html>
+
+
